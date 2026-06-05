@@ -47,11 +47,6 @@ class _CartScreenState extends State<CartScreen> {
     }
   }
 
-  double get _subtotal {
-    final appState = context.read<AppState>();
-    return appState.cartSubtotal;
-  }
-
   int get _totalItems {
     final appState = context.read<AppState>();
     return appState.totalCartItems;
@@ -104,7 +99,7 @@ class _CartScreenState extends State<CartScreen> {
   }
 
   Future<void> _showAddressFormDialog({bool prefill = false}) async {
-    final _formKey = GlobalKey<FormState>();
+    final formKey = GlobalKey<FormState>();
     final appState = context.read<AppState>();
     final nameController =
         TextEditingController(text: prefill ? _savedAddress['name'] ?? '' : '');
@@ -132,7 +127,7 @@ class _CartScreenState extends State<CartScreen> {
               Text(prefill ? 'Edit Delivery Address' : 'Add Delivery Address'),
           content: SingleChildScrollView(
             child: Form(
-              key: _formKey,
+              key: formKey,
               child: Column(mainAxisSize: MainAxisSize.min, children: [
                 TextFormField(
                     controller: nameController,
@@ -201,7 +196,7 @@ class _CartScreenState extends State<CartScreen> {
                 child: const Text('Cancel')),
             ElevatedButton(
               onPressed: () async {
-                if (_formKey.currentState?.validate() ?? false) {
+                if (formKey.currentState?.validate() ?? false) {
                   await appState.saveAddress(
                     name: nameController.text.trim(),
                     phone: phoneController.text.trim(),
@@ -382,7 +377,7 @@ class _CartScreenState extends State<CartScreen> {
                                                 }
                                                 widget.onUpdate();
                                               }),
-                                          Text('${qty}',
+                                          Text('$qty',
                                               style: const TextStyle(
                                                   fontWeight: FontWeight.bold,
                                                   fontSize: 13)),
